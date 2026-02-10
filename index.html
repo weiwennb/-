@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝贝成长管理系统 - AI时代儿童教育</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 宝贝成长管理系统</h1>
+            <p class="subtitle">培养AI时代的未来之星</p>
+            <div class="kids-selector">
+                <button class="kid-btn active" data-kid="kid1">大宝 (5.5岁)</button>
+                <button class="kid-btn" data-kid="kid2">二宝 (2.5岁)</button>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-module="dashboard">
+                <span class="icon">📊</span>
+                <span>成长总览</span>
+            </button>
+            <button class="nav-btn" data-module="daily">
+                <span class="icon">📝</span>
+                <span>每日记录</span>
+            </button>
+            <button class="nav-btn" data-module="analysis">
+                <span class="icon">🧠</span>
+                <span>智能分析</span>
+            </button>
+            <button class="nav-btn" data-module="abilities">
+                <span class="icon">🎯</span>
+                <span>能力追踪</span>
+            </button>
+            <button class="nav-btn" data-module="schedule">
+                <span class="icon">📅</span>
+                <span>活动规划</span>
+            </button>
+            <button class="nav-btn" data-module="resources">
+                <span class="icon">📚</span>
+                <span>资源库</span>
+            </button>
+            <button class="nav-btn" data-module="album">
+                <span class="icon">📷</span>
+                <span>成长相册</span>
+            </button>
+        </nav>
+
+        <main class="content">
+            <!-- 成长总览 -->
+            <section id="dashboard" class="module active">
+                <div class="welcome-card">
+                    <h2 id="welcome-title">欢迎回来！今天是大宝成长的第<span id="days-count">2008</span>天</h2>
+                    <p id="welcome-subtitle">让我们一起记录宝贝的精彩时光 ✨</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🧠</div>
+                        <div class="stat-info">
+                            <div class="stat-label">认知发展</div>
+                            <div class="stat-value" id="cognitive-level">Level 5</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-info">
+                            <div class="stat-label">语言能力</div>
+                            <div class="stat-value" id="language-level">Level 6</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🤝</div>
+                        <div class="stat-info">
+                            <div class="stat-label">社交情感</div>
+                            <div class="stat-value" id="social-level">Level 5</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏃</div>
+                        <div class="stat-info">
+                            <div class="stat-label">运动发展</div>
+                            <div class="stat-value" id="motor-level">Level 6</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="today-schedule">
+                    <h3>今日活动安排</h3>
+                    <div id="today-activities" class="activity-list">
+                        <div class="activity-item">
+                            <span class="time">08:30-09:00</span>
+                            <span class="activity">晨间阅读 - 绘本故事</span>
+                            <span class="status pending">待完成</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-milestones">
+                    <h3>最近成长里程碑 🎉</h3>
+                    <div id="recent-milestones-list" class="milestone-list">
+                        <div class="milestone-item">
+                            <span class="date">2024-01-15</span>
+                            <span class="content">第一次独立完成20片拼图</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 每日记录 -->
+            <section id="daily" class="module">
+                <div class="module-header">
+                    <h2>每日成长记录 - <span id="daily-record-date"></span></h2>
+                    <div>
+                        <button class="btn btn-secondary" onclick="changeDay(-1)">← 前一天</button>
+                        <button class="btn btn-secondary" onclick="goToToday()">今天</button>
+                        <button class="btn btn-secondary" onclick="changeDay(1)">后一天 →</button>
+                    </div>
+                </div>
+
+                <div class="daily-record-container">
+                    <!-- 快速概览卡片 -->
+                    <div class="quick-summary">
+                        <div class="summary-item">
+                            <span class="summary-icon">😊</span>
+                            <select id="daily-mood" onchange="updateDailyField('mood', this.value)">
+                                <option value="">心情</option>
+                                <option value="happy">😊 开心</option>
+                                <option value="neutral">😐 平静</option>
+                                <option value="sad">😢 难过</option>
+                                <option value="angry">😠 生气</option>
+                                <option value="anxious">😰 焦虑</option>
+                            </select>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-icon">💤</span>
+                            <input type="number" id="daily-sleep" placeholder="睡眠时长(小时)"
+                                   onchange="updateDailyField('sleepHours', this.value)" step="0.5" min="0" max="16">
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-icon">⭐</span>
+                            <select id="daily-sleep-quality" onchange="updateDailyField('sleepQuality', this.value)">
+                                <option value="">睡眠质量</option>
+                                <option value="5">⭐⭐⭐⭐⭐ 非常好</option>
+                                <option value="4">⭐⭐⭐⭐ 良好</option>
+                                <option value="3">⭐⭐⭐ 一般</option>
+                                <option value="2">⭐⭐ 较差</option>
+                                <option value="1">⭐ 很差</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 活动打卡 -->
+                    <div class="record-section">
+                        <h3>📋 今日活动打卡</h3>
+                        <div id="daily-activities-list" class="daily-activities"></div>
+                    </div>
+
+                    <!-- 能力观察 -->
+                    <div class="record-section">
+                        <h3>🔍 能力观察记录</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openObservationForm()">+ 添加观察</button>
+                        <div id="observations-list" class="observations-container"></div>
+                    </div>
+
+                    <!-- 情绪记录 -->
+                    <div class="record-section">
+                        <h3>💭 情绪事件记录</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openEmotionForm()">+ 记录情绪</button>
+                        <div id="emotions-list" class="emotions-container"></div>
+                    </div>
+
+                    <!-- 饮食记录 -->
+                    <div class="record-section">
+                        <h3>🍽️ 饮食记录</h3>
+                        <div class="meals-grid">
+                            <div class="meal-card">
+                                <h4>早餐</h4>
+                                <input type="time" id="breakfast-time" placeholder="时间">
+                                <textarea id="breakfast-foods" placeholder="食物内容" rows="2"></textarea>
+                                <div class="appetite-rating">
+                                    <span>食欲:</span>
+                                    <div class="star-rating" data-meal="breakfast">
+                                        <span class="star" data-value="1">⭐</span>
+                                        <span class="star" data-value="2">⭐</span>
+                                        <span class="star" data-value="3">⭐</span>
+                                        <span class="star" data-value="4">⭐</span>
+                                        <span class="star" data-value="5">⭐</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="meal-card">
+                                <h4>午餐</h4>
+                                <input type="time" id="lunch-time" placeholder="时间">
+                                <textarea id="lunch-foods" placeholder="食物内容" rows="2"></textarea>
+                                <div class="appetite-rating">
+                                    <span>食欲:</span>
+                                    <div class="star-rating" data-meal="lunch">
+                                        <span class="star" data-value="1">⭐</span>
+                                        <span class="star" data-value="2">⭐</span>
+                                        <span class="star" data-value="3">⭐</span>
+                                        <span class="star" data-value="4">⭐</span>
+                                        <span class="star" data-value="5">⭐</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="meal-card">
+                                <h4>晚餐</h4>
+                                <input type="time" id="dinner-time" placeholder="时间">
+                                <textarea id="dinner-foods" placeholder="食物内容" rows="2"></textarea>
+                                <div class="appetite-rating">
+                                    <span>食欲:</span>
+                                    <div class="star-rating" data-meal="dinner">
+                                        <span class="star" data-value="1">⭐</span>
+                                        <span class="star" data-value="2">⭐</span>
+                                        <span class="star" data-value="3">⭐</span>
+                                        <span class="star" data-value="4">⭐</span>
+                                        <span class="star" data-value="5">⭐</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 今日亮点 -->
+                    <div class="record-section">
+                        <h3>✨ 今日亮点</h3>
+                        <button class="btn btn-primary btn-sm" onclick="addHighlight()">+ 添加亮点</button>
+                        <div id="highlights-list" class="highlights-container"></div>
+                    </div>
+
+                    <!-- 父母笔记 -->
+                    <div class="record-section">
+                        <h3>📔 父母笔记</h3>
+                        <textarea id="parent-notes" rows="4" placeholder="记录今天的观察、想法、反思..."
+                                  onblur="updateDailyField('parentNotes', this.value)"></textarea>
+                    </div>
+
+                    <!-- 保存按钮 -->
+                    <div class="record-actions">
+                        <button class="btn btn-primary btn-lg" onclick="saveDailyRecordComplete()">💾 保存今日记录</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 智能分析 -->
+            <section id="analysis" class="module">
+                <div class="module-header">
+                    <h2>智能分析报告</h2>
+                    <select id="analysis-period" onchange="refreshAnalysis()">
+                        <option value="7">最近7天</option>
+                        <option value="14">最近14天</option>
+                        <option value="30">最近30天</option>
+                    </select>
+                </div>
+
+                <div id="analysis-content" class="analysis-container">
+                    <!-- 加载中 -->
+                    <div class="loading-message">正在分析数据...</div>
+                </div>
+            </section>
+
+            <!-- 能力发展追踪 -->
+            <section id="abilities" class="module">
+                <div class="module-header">
+                    <h2>能力发展追踪</h2>
+                    <button class="btn btn-primary" onclick="openAbilityForm()">+ 记录新能力</button>
+                </div>
+
+                <div class="ability-categories">
+                    <div class="category-card">
+                        <h3>🧠 认知能力</h3>
+                        <p class="category-desc">观察、思考、推理、解决问题</p>
+                        <div class="ability-items" id="cognitive-abilities">
+                            <div class="ability-item">
+                                <span class="ability-name">逻辑推理</span>
+                                <div class="ability-level">
+                                    <span class="level-dots">
+                                        <span class="dot filled"></span>
+                                        <span class="dot filled"></span>
+                                        <span class="dot filled"></span>
+                                        <span class="dot filled"></span>
+                                        <span class="dot"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <h3>💬 语言能力</h3>
+                        <p class="category-desc">表达、理解、阅读、书写</p>
+                        <div class="ability-items" id="language-abilities"></div>
+                    </div>
+
+                    <div class="category-card">
+                        <h3>🤝 社交情感</h3>
+                        <p class="category-desc">情绪管理、同理心、合作、自我认知</p>
+                        <div class="ability-items" id="social-abilities"></div>
+                    </div>
+
+                    <div class="category-card">
+                        <h3>🏃 运动发展</h3>
+                        <p class="category-desc">大肌肉、精细动作、平衡协调</p>
+                        <div class="ability-items" id="motor-abilities"></div>
+                    </div>
+
+                    <div class="category-card">
+                        <h3>🎨 创造力</h3>
+                        <p class="category-desc">想象力、艺术表达、创新思维</p>
+                        <div class="ability-items" id="creative-abilities"></div>
+                    </div>
+
+                    <div class="category-card">
+                        <h3>🔧 AI时代核心素养</h3>
+                        <p class="category-desc">批判思维、数字素养、适应力</p>
+                        <div class="ability-items" id="future-abilities"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 日常活动规划 -->
+            <section id="schedule" class="module">
+                <div class="module-header">
+                    <h2>日常活动规划</h2>
+                    <div class="schedule-controls">
+                        <button class="btn btn-secondary" onclick="changeWeek(-1)">← 上周</button>
+                        <span id="current-week">本周</span>
+                        <button class="btn btn-secondary" onclick="changeWeek(1)">下周 →</button>
+                        <button class="btn btn-primary" onclick="openActivityForm()">+ 添加活动</button>
+                    </div>
+                </div>
+
+                <div class="schedule-view">
+                    <div class="time-slots">
+                        <div class="time-slot">
+                            <h4>🌅 晨间 (06:00-09:00)</h4>
+                            <div class="slot-activities" data-slot="morning"></div>
+                        </div>
+                        <div class="time-slot">
+                            <h4>☀️ 上午 (09:00-12:00)</h4>
+                            <div class="slot-activities" data-slot="morning-mid"></div>
+                        </div>
+                        <div class="time-slot">
+                            <h4>🍽️ 午间 (12:00-15:00)</h4>
+                            <div class="slot-activities" data-slot="afternoon"></div>
+                        </div>
+                        <div class="time-slot">
+                            <h4>🌤️ 下午 (15:00-18:00)</h4>
+                            <div class="slot-activities" data-slot="afternoon-late"></div>
+                        </div>
+                        <div class="time-slot">
+                            <h4>🌙 晚间 (18:00-21:00)</h4>
+                            <div class="slot-activities" data-slot="evening"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-templates">
+                    <h3>活动模板库</h3>
+                    <div class="template-grid" id="activity-templates"></div>
+                </div>
+            </section>
+
+            <!-- 学习资源库 -->
+            <section id="resources" class="module">
+                <div class="module-header">
+                    <h2>学习资源库</h2>
+                    <button class="btn btn-primary" onclick="openResourceForm()">+ 添加资源</button>
+                </div>
+
+                <div class="resource-filters">
+                    <button class="filter-btn active" data-type="all">全部</button>
+                    <button class="filter-btn" data-type="books">📖 绘本图书</button>
+                    <button class="filter-btn" data-type="toys">🧸 益智玩具</button>
+                    <button class="filter-btn" data-type="games">🎮 互动游戏</button>
+                    <button class="filter-btn" data-type="apps">📱 应用软件</button>
+                    <button class="filter-btn" data-type="videos">🎬 视频课程</button>
+                    <button class="filter-btn" data-type="outdoor">🏞️ 户外活动</button>
+                </div>
+
+                <div class="resource-grid" id="resource-list"></div>
+            </section>
+
+            <!-- 成长记录相册 -->
+            <section id="album" class="module">
+                <div class="module-header">
+                    <h2>成长记录相册</h2>
+                    <button class="btn btn-primary" onclick="openMilestoneForm()">+ 记录时刻</button>
+                </div>
+
+                <div class="timeline" id="growth-timeline"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="daily-records.js"></script>
+    <script src="app.js"></script>
+    <script src="daily-ui.js"></script>
+</body>
+</html>
